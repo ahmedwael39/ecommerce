@@ -1,4 +1,4 @@
 class Failure {
   final String massage;
- const Failure(this.massage);
+  const Failure(this.massage);
 }

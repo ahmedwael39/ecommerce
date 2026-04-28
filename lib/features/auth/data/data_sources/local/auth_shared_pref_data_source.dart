@@ -5,26 +5,25 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 @Singleton(as: AuthLocalDataSources)
-class AuthSharedPrefDataSource implements AuthLocalDataSources{
- final SharedPreferences sharedPref;
+class AuthSharedPrefDataSource implements AuthLocalDataSources {
+  final SharedPreferences sharedPref;
 
   AuthSharedPrefDataSource(this.sharedPref);
   @override
-  Future<void> savetoken(String token) async{
-   try{
-    await sharedPref.setString(ApiConstants.tokenkey,token);}catch(exception){
-      
-   
-    throw const LocalException( 'Failed to savetoken..');
-    } 
+  Future<void> savetoken(String token) async {
+    try {
+      await sharedPref.setString(ApiConstants.tokenkey, token);
+    } catch (exception) {
+      throw const LocalException('Failed to savetoken..');
+    }
   }
+
   @override
-  Future<String> gettoken(String token) async{
-  try{ 
-   return  sharedPref.getString(ApiConstants.tokenkey)!;}catch(exception){
-      
-    
-    throw const LocalException( 'Failed to gettoken..');
-    } 
+  Future<String> gettoken(String token) async {
+    try {
+      return sharedPref.getString(ApiConstants.tokenkey)!;
+    } catch (exception) {
+      throw const LocalException('Failed to gettoken..');
+    }
   }
 }

@@ -8,7 +8,7 @@ import 'package:injectable/injectable.dart';
 
 @singleton
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit( this.loginUseCase, this.registerUseCase) : super(AuthInitial());
+  AuthCubit(this.loginUseCase, this.registerUseCase) : super(AuthInitial());
   final Login loginUseCase;
   final Register registerUseCase;
 
@@ -25,7 +25,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> login(LoginRequest request) async {
     emit(LoginLoading());
 
-    final result = await  loginUseCase(request);
+    final result = await loginUseCase(request);
     result.fold(
       (_) => emit(LoginSuccess()),
       (failure) => emit(LoginError(failure.massage)),

@@ -6,8 +6,7 @@ import 'package:injectable/injectable.dart';
 final serviceLocator = GetIt.instance;
 
 @InjectableInit()
-Future<void>  configureDependencies() async => serviceLocator.init();
-
+Future<void> configureDependencies() async => serviceLocator.init();
 
 @injectable
 class TestInjectable {}

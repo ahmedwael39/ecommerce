@@ -15,33 +15,36 @@ class AuthApiRemoteDataSource implements AuthRemoteDataSource {
   AuthApiRemoteDataSource(this._dio);
 
   @override
-  Future<RegisterResponse> register(RegisterRequest request) async{
-   try{ final response = await _dio.post(
-      ApiConstants.registerEndpoint,
-      data: request.tojson(),
-    );
-    return RegisterResponse.fromJson(response.data);}catch(exception){
+  Future<RegisterResponse> register(RegisterRequest request) async {
+    try {
+      final response = await _dio.post(
+        ApiConstants.registerEndpoint,
+        data: request.tojson(),
+      );
+      return RegisterResponse.fromJson(response.data);
+    } catch (exception) {
       String? massage;
-      if (exception is DioException){
-        massage=exception.response?.data['massage'];
-        
+      if (exception is DioException) {
+        massage = exception.response?.data['massage'];
       }
-    throw RemoteException(massage?? 'Failed to Register..');
+      throw RemoteException(massage ?? 'Failed to Register..');
     }
   }
+
   @override
   Future<LoginResponse> login(LoginRequest request) async {
-   try{ final response = await _dio.post(
-      ApiConstants.loginEndpoint,
-      data: request.tojson(),
-    );
-    return LoginResponse.fromJson(response.data);}catch(exception){
+    try {
+      final response = await _dio.post(
+        ApiConstants.loginEndpoint,
+        data: request.tojson(),
+      );
+      return LoginResponse.fromJson(response.data);
+    } catch (exception) {
       String? massage;
-      if (exception is DioException){
-        massage=exception.response?.data['massage'];
-        
+      if (exception is DioException) {
+        massage = exception.response?.data['massage'];
       }
-    throw RemoteException(massage?? 'Failed to Login..');
+      throw RemoteException(massage ?? 'Failed to Login..');
     }
   }
 }

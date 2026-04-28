@@ -4,7 +4,10 @@
         "ecommerce",
         "Entite",
         "gettoken",
+        "Imple",
+        "nextpage",
         "repassword",
-        "savetoken"
+        "savetoken",
+        "tokenkey"
     ]
 }

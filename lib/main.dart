@@ -11,7 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
-   await configureDependencies();
+  await configureDependencies();
   runApp(const ECommerceApp());
 }
 
@@ -21,7 +21,7 @@ class ECommerceApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (BuildContext context) =>serviceLocator.get<AuthCubit>(),
+      create: (BuildContext context) => serviceLocator.get<AuthCubit>(),
       child: ScreenUtilInit(
         designSize: const Size(430, 932),
         minTextAdapt: true,

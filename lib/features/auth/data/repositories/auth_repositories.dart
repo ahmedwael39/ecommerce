@@ -16,26 +16,26 @@ class AuthRepositories implements AuthRepoInterface {
   final AuthLocalDataSources local;
 
   AuthRepositories(this.remote, this.local);
-  
+
   @override
-  Future<Either<User,Failure>> register(RegisterRequest request) async {
+  Future<Either<User, Failure>> register(RegisterRequest request) async {
     try {
       final response = await remote.register(request);
       await local.savetoken(response.token);
       return Left(response.user.toEntite);
     } on Exceptions catch (exception) {
-     return Right(Failure(exception.massage));
+      return Right(Failure(exception.massage));
     }
   }
 
   @override
-  Future<Either<User,Failure>> login(LoginRequest request) async {
+  Future<Either<User, Failure>> login(LoginRequest request) async {
     try {
       final response = await remote.login(request);
       await local.gettoken(response.token);
       return Left(response.user.toEntite);
     } on Exceptions catch (exception) {
-     return Right(Failure(exception.massage));
+      return Right(Failure(exception.massage));
     }
   }
-}  
+}

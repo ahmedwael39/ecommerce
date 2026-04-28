@@ -28,6 +28,18 @@ import 'package:ecommerce/features/auth/domin/use_cases/login.dart' as _i185;
 import 'package:ecommerce/features/auth/domin/use_cases/register.dart' as _i798;
 import 'package:ecommerce/features/auth/presentation/cubit/auth_cubit.dart'
     as _i350;
+import 'package:ecommerce/features/home/data/data_sources/remote/home_api_remote_data_source.dart'
+    as _i24;
+import 'package:ecommerce/features/home/data/data_sources/remote/home_remote_data_source.dart'
+    as _i329;
+import 'package:ecommerce/features/home/data/repositories/category_repo_imple.dart'
+    as _i984;
+import 'package:ecommerce/features/home/domin/repositories/category_repo_inter.dart'
+    as _i638;
+import 'package:ecommerce/features/home/domin/use_cases/get_category.dart'
+    as _i522;
+import 'package:ecommerce/features/home/presentation/cubit/home_cubit.dart'
+    as _i669;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -49,14 +61,26 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i385.AuthRemoteDataSource>(
       () => _i407.AuthApiRemoteDataSource(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i329.HomeRemoteDataSource>(
+      () => _i24.HomeApiRemoteDataSource(gh<_i361.Dio>()),
+    );
     gh.singleton<_i74.AuthLocalDataSources>(
       () => _i287.AuthSharedPrefDataSource(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i638.CategoryRepoInter>(
+      () => _i984.CategoryRepoImple(gh<_i329.HomeRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i522.GetCategory>(
+      () => _i522.GetCategory(gh<_i638.CategoryRepoInter>()),
     );
     gh.singleton<_i929.AuthRepoInterface>(
       () => _i737.AuthRepositories(
         gh<_i385.AuthRemoteDataSource>(),
         gh<_i74.AuthLocalDataSources>(),
       ),
+    );
+    gh.lazySingleton<_i669.HomeCubit>(
+      () => _i669.HomeCubit(getCategory: gh<_i522.GetCategory>()),
     );
     gh.singleton<_i185.Login>(() => _i185.Login(gh<_i929.AuthRepoInterface>()));
     gh.singleton<_i798.Register>(

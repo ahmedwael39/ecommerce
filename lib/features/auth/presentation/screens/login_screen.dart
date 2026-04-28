@@ -95,12 +95,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: SizedBox(
                       child: BlocListener<AuthCubit, AuthState>(
                         listener: (context, state) {
-                          if(state is RegisterLoading){
+                          if (state is RegisterLoading) {
                             UIUtils.showLoading(context);
-                          }else if (state is RegisterSuccess){
+                          } else if (state is RegisterSuccess) {
                             UIUtils.hideLoading(context);
-                            Navigator.of(context).pushReplacementNamed(Routes.home);
-                          }else if(state is RegisterError){
+                            Navigator.of(
+                              context,
+                            ).pushReplacementNamed(Routes.home);
+                          } else if (state is RegisterError) {
                             UIUtils.hideLoading(context);
                             UIUtils.showMessage(state.message);
                           }
@@ -121,7 +123,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   password: _passwordController.text,
                                 ),
                               );
-                               Navigator.of(context).pushReplacementNamed(Routes.home);
+                              Navigator.of(
+                                context,
+                              ).pushReplacementNamed(Routes.home);
                             }
                           },
                         ),

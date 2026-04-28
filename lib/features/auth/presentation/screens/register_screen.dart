@@ -89,12 +89,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       width: MediaQuery.sizeOf(context).width * .9,
                       child: BlocListener<AuthCubit, AuthState>(
                         listener: (context, state) {
-                          if(state is LoginLoading){
+                          if (state is LoginLoading) {
                             UIUtils.showLoading(context);
-                          }else if (state is LoginSuccess){
+                          } else if (state is LoginSuccess) {
                             UIUtils.hideLoading(context);
-                            Navigator.of(context).pushReplacementNamed(Routes.home);
-                          }else if(state is LoginError){
+                            Navigator.of(
+                              context,
+                            ).pushReplacementNamed(Routes.home);
+                          } else if (state is LoginError) {
                             UIUtils.hideLoading(context);
                             UIUtils.showMessage(state.message);
                           }
@@ -118,7 +120,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   phone: _phoneController.text,
                                 ),
                               );
-                              Navigator.of(context).pushReplacementNamed(Routes.home);
+                              Navigator.of(
+                                context,
+                              ).pushReplacementNamed(Routes.home);
                             }
                           },
                         ),
