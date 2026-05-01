@@ -6,8 +6,10 @@
         "gettoken",
         "Imple",
         "nextpage",
+        "productdetails",
         "repassword",
         "savetoken",
-        "tokenkey"
+        "tokenkey",
+        "toproduct"
     ]
 }

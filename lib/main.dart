@@ -29,7 +29,7 @@ class ECommerceApp extends StatelessWidget {
         builder: (_, _) => const MaterialApp(
           debugShowCheckedModeBanner: false,
           onGenerateRoute: RouteGenerator.getRoute,
-          initialRoute: Routes.login,
+          initialRoute: Routes.home,
         ),
       ),
     );

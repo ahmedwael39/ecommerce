@@ -4,33 +4,28 @@ import 'package:ecommerce/core/errors/exceptions.dart';
 import 'package:ecommerce/features/home/data/data_sources/remote/home_remote_data_source.dart';
 import 'package:ecommerce/features/home/data/models/category_response.dart';
 import 'package:injectable/injectable.dart';
+
 @LazySingleton(as: HomeRemoteDataSource)
 class HomeApiRemoteDataSource implements HomeRemoteDataSource {
   final Dio dio;
   HomeApiRemoteDataSource(this.dio);
- @override
-Future<CategoryResponse> getCategories() async {
-  try {
-    print("🚀 API CALL START");
+  @override
+  Future<CategoryResponse> getCategories() async {
+    try {
+      final response = await dio.get(ApiConstants.categoriesEndpoint);
 
-    final response = await dio.get(ApiConstants.categoriesEndpoint);
+      final result = CategoryResponse.fromJson(response.data);
 
-    print("✅ RESPONSE STATUS: ${response.statusCode}");
-    print("📦 RESPONSE DATA: ${response.data}");
+      return result;
+    } catch (exception) {
+      String errorMessage;
+      if (exception is DioException) {
+        errorMessage = exception.message ?? "API Failed";
+      } else {
+        errorMessage = "Unexpected error occurred";
+      }
 
-    final result = CategoryResponse.fromJson(response.data);
-
-    print("🎯 PARSING DONE");
-
-    return result;
-  } catch (exception) {
-    print("❌ ERROR: $exception");
-
-    if (exception is DioException) {
-      print("❌ DIO RESPONSE: ${exception.response?.data}");
+      throw RemoteException(errorMessage);
     }
-
-    throw RemoteException("API Failed");
   }
-}
 }

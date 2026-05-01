@@ -6,6 +6,7 @@ import 'package:ecommerce/features/home/data/mappers/category_mapper.dart';
 import 'package:ecommerce/features/home/domin/entities/category.dart';
 import 'package:ecommerce/features/home/domin/repositories/category_repo_inter.dart';
 import 'package:injectable/injectable.dart';
+
 @LazySingleton(as: CategoryRepoInter)
 class CategoryRepoImple implements CategoryRepoInter {
   final HomeRemoteDataSource homeRemote;

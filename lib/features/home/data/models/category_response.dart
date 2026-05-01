@@ -15,7 +15,7 @@ class CategoryResponse {
   factory CategoryResponse.fromJson(Map<String, dynamic> json) {
     return CategoryResponse(
       results: json['results'] ?? 0,
-      
+
       metadata: Metadata.fromJson(
         (json['metadata'] ?? {}) as Map<String, dynamic>,
       ),

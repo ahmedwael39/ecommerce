@@ -3,11 +3,11 @@ import 'package:ecommerce/core/errors/exceptions.dart';
 import 'package:ecommerce/core/errors/failure.dart';
 import 'package:ecommerce/features/auth/data/data_sources/local/auth_local_data_sources.dart';
 import 'package:ecommerce/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
+import 'package:ecommerce/features/auth/data/mapper/mappers.dart';
 import 'package:ecommerce/features/auth/data/models/login_request.dart';
 import 'package:ecommerce/features/auth/data/models/register_request.dart';
 import 'package:ecommerce/features/auth/domin/entities/user.dart';
 import 'package:ecommerce/features/auth/domin/repositories/auth_repo_interface.dart';
-import 'package:ecommerce/features/auth/mapper/mappers.dart';
 import 'package:injectable/injectable.dart';
 
 @Singleton(as: AuthRepoInterface)

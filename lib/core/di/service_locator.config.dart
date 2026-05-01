@@ -40,6 +40,18 @@ import 'package:ecommerce/features/home/domin/use_cases/get_category.dart'
     as _i522;
 import 'package:ecommerce/features/home/presentation/cubit/home_cubit.dart'
     as _i669;
+import 'package:ecommerce/features/products/data/data_sources/remote/product_api_remote_data_source.dart'
+    as _i586;
+import 'package:ecommerce/features/products/data/data_sources/remote/product_remote_data_source.dart'
+    as _i544;
+import 'package:ecommerce/features/products/data/repositories/repo_product_impl.dart'
+    as _i639;
+import 'package:ecommerce/features/products/domin/repositories/repo_product_inter.dart'
+    as _i68;
+import 'package:ecommerce/features/products/domin/use_cases/products_use_case.dart'
+    as _i485;
+import 'package:ecommerce/features/products/presentation/cubit/product_cubit.dart'
+    as _i320;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -58,11 +70,17 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i1046.TestInjectable>(() => _i1046.TestInjectable());
     gh.singleton<_i361.Dio>(() => registerModule.dio);
+    gh.lazySingleton<_i544.ProductRemoteDataSource>(
+      () => _i586.ProductApiRemoteDataSource(gh<_i361.Dio>()),
+    );
     gh.singleton<_i385.AuthRemoteDataSource>(
       () => _i407.AuthApiRemoteDataSource(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i329.HomeRemoteDataSource>(
       () => _i24.HomeApiRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i68.RepoProductInter>(
+      () => _i639.RepoProductImpl(gh<_i544.ProductRemoteDataSource>()),
     );
     gh.singleton<_i74.AuthLocalDataSources>(
       () => _i287.AuthSharedPrefDataSource(gh<_i460.SharedPreferences>()),
@@ -73,6 +91,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i522.GetCategory>(
       () => _i522.GetCategory(gh<_i638.CategoryRepoInter>()),
     );
+    gh.lazySingleton<_i485.ProductsUseCase>(
+      () => _i485.ProductsUseCase(gh<_i68.RepoProductInter>()),
+    );
     gh.singleton<_i929.AuthRepoInterface>(
       () => _i737.AuthRepositories(
         gh<_i385.AuthRemoteDataSource>(),
@@ -81,6 +102,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i669.HomeCubit>(
       () => _i669.HomeCubit(getCategory: gh<_i522.GetCategory>()),
+    );
+    gh.factory<_i320.ProductCubit>(
+      () => _i320.ProductCubit(gh<_i485.ProductsUseCase>()),
     );
     gh.singleton<_i185.Login>(() => _i185.Login(gh<_i929.AuthRepoInterface>()));
     gh.singleton<_i798.Register>(

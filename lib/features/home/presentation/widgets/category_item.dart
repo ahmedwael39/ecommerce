@@ -13,7 +13,9 @@ class CategoryItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Navigator.of(context).pushNamed(Routes.products ,arguments: category.id),
+      onTap: () => Navigator.of(
+        context,
+      ).pushNamed(Routes.products, arguments: category.id),
       child: Column(
         children: [
           ClipRRect(
@@ -23,8 +25,7 @@ class CategoryItem extends StatelessWidget {
               width: 100.w,
               decoration: const BoxDecoration(shape: BoxShape.circle),
               child: CachedNetworkImage(
-                imageUrl:
-                    category.image,
+                imageUrl: category.image,
                 fit: BoxFit.fill,
               ),
             ),

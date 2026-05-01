@@ -16,7 +16,7 @@ class Metadata {
       currentPage: json['currentPage'] ?? 0,
       numberOfPages: json['numberOfPages'] ?? 0,
       limit: json['limit'] ?? 0,
-      nextpage: json['nextpage'], 
+      nextpage: json['nextpage'],
     );
   }
 }

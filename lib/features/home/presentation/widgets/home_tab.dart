@@ -54,23 +54,24 @@ class _HomeTabState extends State<HomeTab> {
               SizedBox(
                 height: 270.h,
                 child: BlocProvider(
-                  create: (context) =>serviceLocator.get<HomeCubit>(),
+                  create: (context) => serviceLocator.get<HomeCubit>(),
                   child: BlocBuilder<HomeCubit, HomeState>(
                     builder: (context, state) {
                       if (state is HomeLoading) {
                         return const LoadingIndicator();
                       } else if (state is HomeError) {
-                        return ErrorIndicator( state.message);
+                        return ErrorIndicator(state.message);
                       } else if (state is HomeSuccess) {
-                      return GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                            ),
-                        itemBuilder: (_, index) =>  CategoryItem(state.categories[index]),
-                        itemCount: state.categories.length,
-                        scrollDirection: Axis.horizontal,
-                      );
+                        return GridView.builder(
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                              ),
+                          itemBuilder: (_, index) =>
+                              CategoryItem(state.categories[index]),
+                          itemCount: state.categories.length,
+                          scrollDirection: Axis.horizontal,
+                        );
                       }
                       return const SizedBox();
                     },
