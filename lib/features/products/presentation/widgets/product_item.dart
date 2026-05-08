@@ -53,7 +53,7 @@ class ProductItem extends StatelessWidget {
                   PositionedDirectional(
                     top: screenSize.height * 0.01,
                     end: screenSize.width * 0.02,
-                    child: HeartButton(onTap: () {}),
+                    child: HeartButton(productId: product.id),
                   ),
                 ],
               ),

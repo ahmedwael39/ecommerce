@@ -68,7 +68,10 @@ class _ProductDetailsState extends State<ProductDetails> {
             children: [
               ProductSlider(
                 items: productdetails.images
-                    .map((imageURL) => ProductImage(imageUrl: imageURL))
+                    .map((imageURL) => ProductImage(
+                          imageUrl: imageURL,
+                          productId: productdetails.id, // ✅ productdetails مش product
+                        ))
                     .toList(),
                 initialIndex: 0,
               ),

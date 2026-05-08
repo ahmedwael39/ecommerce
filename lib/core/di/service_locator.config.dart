@@ -66,7 +66,8 @@ import 'package:ecommerce/features/products/data/repositories/repo_product_impl.
     as _i639;
 import 'package:ecommerce/features/products/domin/repositories/repo_product_inter.dart'
     as _i68;
-import 'package:ecommerce/features/products/domin/use_cases/products_use_case.dart' as _i485;
+import 'package:ecommerce/features/products/domin/use_cases/products_use_case.dart'
+    as _i485;
 import 'package:ecommerce/features/products/presentation/cubit/product_cubit.dart'
     as _i320;
 import 'package:ecommerce/features/profile/data/data_source/profile_api_data_source.dart'
@@ -83,6 +84,22 @@ import 'package:ecommerce/features/profile/domain/use_cases/update_profile.dart'
     as _i485;
 import 'package:ecommerce/features/profile/presentation/cubit/profile_cubit.dart'
     as _i655;
+import 'package:ecommerce/features/wishlist/data/data_source/wishlist_api_data_source.dart'
+    as _i199;
+import 'package:ecommerce/features/wishlist/data/data_source/wishlist_remote_data_source.dart'
+    as _i497;
+import 'package:ecommerce/features/wishlist/data/repositories/wishlist_repository_impl.dart'
+    as _i133;
+import 'package:ecommerce/features/wishlist/domain/repositories/wishlist_repository.dart'
+    as _i1016;
+import 'package:ecommerce/features/wishlist/domain/use_cases/add_to_wishlist.dart'
+    as _i114;
+import 'package:ecommerce/features/wishlist/domain/use_cases/get_wishlist.dart'
+    as _i838;
+import 'package:ecommerce/features/wishlist/domain/use_cases/remove_from_wishlist.dart'
+    as _i649;
+import 'package:ecommerce/features/wishlist/presentation/cubit/wishlist_cubit.dart'
+    as _i141;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -106,6 +123,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i385.AuthRemoteDataSource>(
       () => _i407.AuthApiRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i497.WishlistRemoteDataSource>(
+      () => _i199.WishlistApiDataSource(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i329.HomeRemoteDataSource>(
       () => _i24.HomeApiRemoteDataSource(gh<_i361.Dio>()),
@@ -134,6 +154,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i487.CartRepository>(
       () => _i222.CartRepositoryImpl(gh<_i328.CartRemoteDataSource>()),
     );
+    gh.lazySingleton<_i1016.WishlistRepository>(
+      () => _i133.WishlistRepositoryImpl(gh<_i497.WishlistRemoteDataSource>()),
+    );
     gh.lazySingleton<_i485.ProductsUseCase>(
       () => _i485.ProductsUseCase(gh<_i68.RepoProductInter>()),
     );
@@ -148,6 +171,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i485.UpdateProfile>(
       () => _i485.UpdateProfile(gh<_i723.ProfileRepository>()),
+    );
+    gh.factory<_i114.AddToWishlist>(
+      () => _i114.AddToWishlist(gh<_i1016.WishlistRepository>()),
+    );
+    gh.factory<_i838.GetWishlist>(
+      () => _i838.GetWishlist(gh<_i1016.WishlistRepository>()),
+    );
+    gh.factory<_i649.RemoveFromWishlist>(
+      () => _i649.RemoveFromWishlist(gh<_i1016.WishlistRepository>()),
     );
     gh.lazySingleton<_i804.AddToCart>(
       () => _i804.AddToCart(gh<_i487.CartRepository>()),
@@ -178,6 +210,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i185.Login>(() => _i185.Login(gh<_i929.AuthRepoInterface>()));
     gh.singleton<_i798.Register>(
       () => _i798.Register(gh<_i929.AuthRepoInterface>()),
+    );
+    gh.lazySingleton<_i141.WishlistCubit>(
+      () => _i141.WishlistCubit(
+        gh<_i838.GetWishlist>(),
+        gh<_i114.AddToWishlist>(),
+        gh<_i649.RemoveFromWishlist>(),
+      ),
     );
     gh.factory<_i655.ProfileCubit>(
       () =>

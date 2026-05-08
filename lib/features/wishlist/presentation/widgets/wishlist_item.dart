@@ -44,13 +44,13 @@ class WishlistItem extends StatelessWidget {
                   width: Sizes.s120.w,
                   height: Sizes.s135.h,
                   fit: BoxFit.cover,
-                  imageUrl: product['imageUrl'],
-                  placeholder: (_, _) => const Center(
+                  imageUrl: product['imageUrl'] ?? '',
+                  placeholder: (_, __) => const Center(
                     child: CircularProgressIndicator(
                       color: ColorManager.primary,
                     ),
                   ),
-                  errorWidget: (_, _, _) =>
+                  errorWidget: (_, __, ___) =>
                       const Icon(Icons.error, color: ColorManager.primary),
                 ),
               ),
@@ -65,7 +65,9 @@ class WishlistItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                HeartButton(onTap: () {}),
+                HeartButton(
+                  productId: product['_id'] ?? '',
+                ), // ✅ map key مش dot notation
                 SizedBox(height: Sizes.s14.h),
                 AddToCartButton(onPressed: () {}, text: 'Add to Cart'),
               ],
