@@ -4,13 +4,17 @@ import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
-import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/core/widgets/product_counter.dart';
+import 'package:ecommerce/features/cart/domain/entities/cart_item_data.dart';
+import 'package:ecommerce/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CartItem extends StatelessWidget {
-  const CartItem();
+  const CartItem(this.itemData);
+
+  final CartItemData itemData;
 
   @override
   Widget build(BuildContext context) {
@@ -18,96 +22,100 @@ class CartItem extends StatelessWidget {
         MediaQuery.of(context).orientation == Orientation.portrait;
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
+    final cartCubit = context.read<CartCubit>();
 
-    return InkWell(
-      onTap: () => Navigator.of(context).pushNamed(Routes.productDetails),
-      child: Container(
-        height: isPortrait ? height * 0.14 : width * 0.23,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15.r),
-          // ignore: deprecated_member_use
-          border: Border.all(color: ColorManager.primary.withOpacity(0.3)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15.r),
-                border: Border.all(
-                  // ignore: deprecated_member_use
-                  color: ColorManager.primary.withOpacity(0.3),
-                ),
-              ),
-              child: CachedNetworkImage(
-                imageUrl:
-                    'https://pl.kicksmaniac.com/zdjecia/2022/08/23/508/43/NIKE_AIR_JORDAN_1_RETRO_HIGH_GS_RARE_AIR_MAX_ORANGE-mini.jpg',
-                fit: BoxFit.cover,
-                height: isPortrait ? height * 0.142 : height * 0.23,
-                width: isPortrait ? width * 0.29 : 165.w,
-              ),
+    return Container(
+      height: isPortrait ? height * 0.14 : width * 0.23,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15.r),
+        // ignore: deprecated_member_use
+        border: Border.all(color: ColorManager.primary.withOpacity(0.3)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15.r),
+              // ignore: deprecated_member_use
+              border: Border.all(color: ColorManager.primary.withOpacity(0.3)),
             ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Insets.s8.w,
-                  vertical: Insets.s8.h,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Nike Air Jordon Nike shoes flexible for wo..',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: getBoldStyle(
-                              color: ColorManager.text,
-                              fontSize: FontSize.s18,
-                            ),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () {},
-                          child: Image.asset(
-                            IconsAssets.delete,
+            child: CachedNetworkImage(
+              imageUrl: itemData.product.imageCoverURL,
+              fit: BoxFit.cover,
+              height: isPortrait ? height * 0.142 : height * 0.23,
+              width: isPortrait ? width * 0.29 : 165.w,
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Insets.s8.w,
+                vertical: Insets.s8.h,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          itemData.product.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: getBoldStyle(
                             color: ColorManager.text,
-                            height: 22.h,
+                            fontSize: FontSize.s18,
                           ),
                         ),
-                      ],
-                    ),
-                    const Spacer(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'EGP 399',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: getBoldStyle(
-                              color: ColorManager.text,
-                              fontSize: FontSize.s18,
+                      ),
+                      InkWell(
+                        onTap: () =>
+                            cartCubit.deleteFromCart(itemData.product.id),
+                        child: Image.asset(
+                          IconsAssets.delete,
+                          color: ColorManager.text,
+                          height: 22.h,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'EGP ${itemData.price}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: getBoldStyle(
+                            color: ColorManager.text,
+                            fontSize: FontSize.s18,
+                          ),
+                        ),
+                      ),
+                      ProductCounter(
+                        initialValue: itemData.count,
+                        onIncrement: (quantity) =>
+                            cartCubit.updateProductQuantity(
+                              itemData.product.id,
+                              quantity,
                             ),
-                          ),
-                        ),
-                        ProductCounter(
-                          initialValue: 1,
-                          onIncrement: (quantity) {},
-                          onDecrement: (quantity) {},
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                        onDecrement: (quantity) =>
+                            cartCubit.updateProductQuantity(
+                              itemData.product.id,
+                              quantity,
+                            ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

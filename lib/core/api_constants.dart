@@ -4,6 +4,11 @@ class ApiConstants {
   static const String registerEndpoint = 'auth/signup';
   static const String categoriesEndpoint = 'categories';
   static const String productsEndpoint = 'products';
+    static const String cartEndpoint = 'cart';
+      static const String tokenHeaderKey = 'token';
 
-  static const String tokenkey = 'token';
+ 
+}
+class CacheConstants {
+  static const String tokenKey = 'token';
 }

@@ -12,7 +12,7 @@ class AuthSharedPrefDataSource implements AuthLocalDataSources {
   @override
   Future<void> savetoken(String token) async {
     try {
-      await sharedPref.setString(ApiConstants.tokenkey, token);
+      await sharedPref.setString(CacheConstants.tokenKey, token);
     } catch (exception) {
       throw const LocalException('Failed to savetoken..');
     }
@@ -21,7 +21,7 @@ class AuthSharedPrefDataSource implements AuthLocalDataSources {
   @override
   Future<String> gettoken(String token) async {
     try {
-      return sharedPref.getString(ApiConstants.tokenkey)!;
+      return sharedPref.getString(CacheConstants.tokenKey)!;
     } catch (exception) {
       throw const LocalException('Failed to gettoken..');
     }

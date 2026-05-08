@@ -28,6 +28,24 @@ import 'package:ecommerce/features/auth/domin/use_cases/login.dart' as _i185;
 import 'package:ecommerce/features/auth/domin/use_cases/register.dart' as _i798;
 import 'package:ecommerce/features/auth/presentation/cubit/auth_cubit.dart'
     as _i350;
+import 'package:ecommerce/features/cart/data/data_sources/remote/cart_api_remote_data_source.dart'
+    as _i971;
+import 'package:ecommerce/features/cart/data/data_sources/remote/cart_remote_data_source.dart'
+    as _i328;
+import 'package:ecommerce/features/cart/data/repositories/cart_repository_impl.dart'
+    as _i222;
+import 'package:ecommerce/features/cart/domain/repositories/cart_repository.dart'
+    as _i487;
+import 'package:ecommerce/features/cart/domain/use_cases/add_to_cart.dart'
+    as _i804;
+import 'package:ecommerce/features/cart/domain/use_cases/delete_from_cart.dart'
+    as _i524;
+import 'package:ecommerce/features/cart/domain/use_cases/get_cart.dart'
+    as _i514;
+import 'package:ecommerce/features/cart/domain/use_cases/update_product_quantity.dart'
+    as _i686;
+import 'package:ecommerce/features/cart/presentation/cubit/cart_cubit.dart'
+    as _i769;
 import 'package:ecommerce/features/home/data/data_sources/remote/home_api_remote_data_source.dart'
     as _i24;
 import 'package:ecommerce/features/home/data/data_sources/remote/home_remote_data_source.dart'
@@ -79,6 +97,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i329.HomeRemoteDataSource>(
       () => _i24.HomeApiRemoteDataSource(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i328.CartRemoteDataSource>(
+      () => _i971.CartAPIRemoteDataSource(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i68.RepoProductInter>(
       () => _i639.RepoProductImpl(gh<_i544.ProductRemoteDataSource>()),
     );
@@ -91,6 +112,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i522.GetCategory>(
       () => _i522.GetCategory(gh<_i638.CategoryRepoInter>()),
     );
+    gh.lazySingleton<_i487.CartRepository>(
+      () => _i222.CartRepositoryImpl(gh<_i328.CartRemoteDataSource>()),
+    );
     gh.lazySingleton<_i485.ProductsUseCase>(
       () => _i485.ProductsUseCase(gh<_i68.RepoProductInter>()),
     );
@@ -98,6 +122,26 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i737.AuthRepositories(
         gh<_i385.AuthRemoteDataSource>(),
         gh<_i74.AuthLocalDataSources>(),
+      ),
+    );
+    gh.lazySingleton<_i804.AddToCart>(
+      () => _i804.AddToCart(gh<_i487.CartRepository>()),
+    );
+    gh.lazySingleton<_i524.DeleteFromCart>(
+      () => _i524.DeleteFromCart(gh<_i487.CartRepository>()),
+    );
+    gh.lazySingleton<_i514.GetCart>(
+      () => _i514.GetCart(gh<_i487.CartRepository>()),
+    );
+    gh.lazySingleton<_i686.UpdateProductQuantity>(
+      () => _i686.UpdateProductQuantity(gh<_i487.CartRepository>()),
+    );
+    gh.lazySingleton<_i769.CartCubit>(
+      () => _i769.CartCubit(
+        gh<_i804.AddToCart>(),
+        gh<_i514.GetCart>(),
+        gh<_i686.UpdateProductQuantity>(),
+        gh<_i524.DeleteFromCart>(),
       ),
     );
     gh.lazySingleton<_i669.HomeCubit>(

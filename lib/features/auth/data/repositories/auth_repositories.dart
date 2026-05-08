@@ -32,7 +32,7 @@ class AuthRepositories implements AuthRepoInterface {
   Future<Either<User, Failure>> login(LoginRequest request) async {
     try {
       final response = await remote.login(request);
-      await local.gettoken(response.token);
+      await local.savetoken(response.token);
       return Left(response.user.toEntite);
     } on Exceptions catch (exception) {
       return Right(Failure(exception.massage));
